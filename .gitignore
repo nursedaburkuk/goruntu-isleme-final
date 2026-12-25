@@ -28,4 +28,5 @@ __pycache__/
 .DS_Store
 .ipynb_checkpoints/
 UNet_Starter_PILOT.ipynb
+figures_private/
 *.tgz
