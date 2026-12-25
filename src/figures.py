@@ -42,7 +42,7 @@ def training_curves():
     ax[0].plot(t.epoch, t.train_loss, color=MC["A"], lw=2, marker="o", ms=4, label="Eğitim")
     ax[0].plot(t.epoch, t.val_loss, color=MC["B"], lw=2, marker="o", ms=4, label="Doğrulama")
     ax[0].set(xlabel="Epoch", ylabel="BCE + Dice kaybı", title="Kayıp"); ax[0].legend(frameon=False)
-    ax[1].plot(t.epoch, t.train_dice, color=MC["A"], lw=2, marker="o", ms=4, label="Eğitim (GT/ST yamaları)")
+    ax[1].plot(t.epoch, t.train_dice, color=MC["A"], lw=2, marker="o", ms=4, label="Eğitim (ST yamaları)")
     ax[1].plot(t.epoch, t.val_dice, color=MC["B"], lw=2, marker="o", ms=4, label="Doğrulama ST Dice")
     b = t.loc[t.val_dice.idxmax()]
     ax[1].scatter([b.epoch], [b.val_dice], s=80, facecolors="none", edgecolors="#191919", zorder=5)

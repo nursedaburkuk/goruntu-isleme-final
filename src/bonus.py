@@ -2,7 +2,7 @@
 B2: Test GT çekirdeklerinden A ve B'nin ikisinin de IoU>=0,50 ile eşlediği (ve iki yöntemde de geçerli
     tahmini olan) çekirdeklerde A-D07 ve B-D07 kararları karşılaştırılır.  -> bonus_b2.csv
 B3: Kare düzeyi arka plan kontrolü. Arka plan = A ve B son işlem maskelerinin birleşiminin
-    7x7 elips çekirdekle bir kez genişletilmesinin tümleyeni. Girdiler: (1) tüm kare ortalama yoğunluğu,
+    3 piksel yarıçaplı diskle (skimage disk(3)) genişletilmesinin tümleyeni. Girdiler: (1) tüm kare ortalama yoğunluğu,
     (2) arka plan 8 yoğunluk ölçüsü, (3) çekirdek ortalama yoğunluklarının kare ortalaması (yöntem bazında).
     En yakın merkez; geliştirmede ölçek/merkez; doğrulama ve test.  -> bonus_b3.csv, bonus_b3_frames.csv
 B4: TRA eşlemesiyle test çekirdeklerinin iz kimlikleri; geliştirmede görülen izlerin oranı ve
@@ -57,7 +57,8 @@ def b3():
     split = pd.read_csv(os.path.join(ROOT, "split.csv"), dtype={"sequence": str})
     split = split[split.split != "buffer"]
     fr = pd.read_csv(os.path.join(ROOT, "frames.csv"), dtype={"sequence": str}, na_values="NA")
-    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+    from skimage.morphology import disk
+    k = disk(3).astype(np.uint8)
     rows = []
     for r in split.itertuples():
         s, f = r.sequence, r.frame
