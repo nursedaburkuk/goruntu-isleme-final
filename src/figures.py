@@ -140,6 +140,35 @@ def class_distributions():
     fig.tight_layout(); save(fig, PUB, "f07_fisher_ilk10.png")
 
 
+def class_axes():
+    """Bir yoğunluk, bir şekil, bir doku özelliği: iki sınıf aynı eksende (histogram + kutu), A ve B."""
+    c = pd.read_csv(os.path.join(ROOT, "cells.csv"), dtype={"sequence": str}, na_values="NA")
+    c = c[(c.valid == 1) & (c.split == "dev")]
+    feats = [("int_mean", "Ortalama yoğunluk (gri düzey)"), ("area", "Alan (piksel²)"), ("glcm_dissimilarity", "GLCM farklılık")]
+    fig, ax = plt.subplots(4, 3, figsize=(11, 8), gridspec_kw={"height_ratios": [3, 1, 3, 1]})
+    for i, m in enumerate("AB"):
+        x = c[c.method == m]
+        for j, (f, lab) in enumerate(feats):
+            v = [x[x.label == k][f].dropna() for k in (0, 1)]
+            lo, hi = np.percentile(pd.concat(v), [0.5, 99.5])
+            bins = np.linspace(lo, hi, 40)
+            a = ax[2 * i, j]
+            for k in (0, 1):
+                a.hist(v[k].clip(lo, hi), bins=bins, color=CC[k], alpha=0.55, label=f"Sekans {CN[k]}", density=True)
+            a.set_title(f"Yöntem {m} · {lab}", fontsize=9); a.set_yticks([]); a.set_xlim(lo, hi)
+            b = ax[2 * i + 1, j]
+            bp = b.boxplot([v[0], v[1]], orientation="horizontal", widths=0.6, patch_artist=True, showfliers=True,
+                           flierprops=dict(markersize=2, alpha=0.3))
+            for patch, k in zip(bp["boxes"], (0, 1)):
+                patch.set_facecolor(CC[k]); patch.set_alpha(0.75)
+            for med in bp["medians"]:
+                med.set_color("#191919")
+            b.set_yticks([1, 2], ["01", "02"]); b.set_xlim(lo, hi)
+    ax[0, 0].legend(frameon=False, fontsize=8)
+    fig.suptitle("Geliştirme grubu, geçerli çekirdekler: iki sınıf aynı eksenlerde (histogram ve kutu grafiği)")
+    fig.tight_layout(); save(fig, PUB, "f13_sinif_karsilastirma.png")
+
+
 def experiments_summary():
     M = pd.read_csv(os.path.join(ROOT, "metrics.csv"))
     exps = [f"D{i:02d}" for i in range(1, 17)]
@@ -242,6 +271,21 @@ def overlay(raw, mask, color):
 
 
 def mask_comparison():
+    """Her sekans için ham, referans (ST), A ve B son işlem öncesi / sonrası; aynı 512 x 512 kesit, aynı ölçek."""
+    for s, f in (("01", 31), ("02", 30)):
+        raw = cv2.imread(os.path.join(DATA, s, f"t{f:03d}.tif"), 0)
+        st = rd(os.path.join(DATA, f"{s}_ST", "SEG", f"man_seg{f:03d}.tif")) > 0
+        ms = {(m, k): rd(os.path.join(ROOT, "masks", m, k, s, f"t{f:03d}.png")) > 0 for m in "AB" for k in ("pre", "post")}
+        r0, c0 = 256, 256
+        cut = lambda a: a[r0:r0 + 512, c0:c0 + 512]
+        fig, ax = plt.subplots(1, 6, figsize=(16, 3.2))
+        ax[0].imshow(cut(np.clip(raw.astype(np.float32) * 4, 0, 255)), cmap="gray", vmin=0, vmax=255); ax[0].set_title(f"{s} t{f:03d} ham (×4)")
+        ax[1].imshow(cut(st), cmap="gray"); ax[1].set_title("Referans (ST)")
+        for j, (m, k) in enumerate([("A", "pre"), ("A", "post"), ("B", "pre"), ("B", "post")]):
+            ax[2 + j].imshow(cut(ms[(m, k)]), cmap="gray"); ax[2 + j].set_title(f"{m}, son işlem {'öncesi' if k == 'pre' else 'sonrası'}")
+        for x in ax:
+            x.axis("off")
+        save(fig, PRI, f"p03_once_sonra_{s}_t{f:03d}.png")
     for s, f in (("01", 31), ("02", 30)):
         raw = cv2.imread(os.path.join(DATA, s, f"t{f:03d}.tif"), 0)
         st = rd(os.path.join(DATA, f"{s}_ST", "SEG", f"man_seg{f:03d}.tif")) > 0
@@ -325,5 +369,5 @@ def error_gallery():
 
 if __name__ == "__main__":
     training_curves(); counts_per_frame(); seg_summary(); class_distributions(); experiments_summary()
-    confusion(); glcm_fig(); preprocessing_fig(); boundary_fig(); mask_comparison(); error_gallery()
+    confusion(); class_axes(); glcm_fig(); preprocessing_fig(); boundary_fig(); mask_comparison(); error_gallery()
     print(sorted(os.listdir(PUB)), sorted(os.listdir(PRI)))

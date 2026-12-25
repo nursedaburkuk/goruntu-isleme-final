@@ -43,7 +43,8 @@ pip install -r requirements.txt
 | 11 | `src/controls.py boundary|tra A B` | `boundary_matches.csv`, `boundary_summary.csv`, `tra_matches.csv` |
 | 12 | `src/bonus.py` | `bonus_b2.csv`, `bonus_b3.csv`, `bonus_b4.csv` |
 | 13 | `src/figures.py` | `figures/` (ham görüntü içermeyen grafikler) |
-| 14 | `src/error_counts.py` | `error_counts.csv` (birleşme, parçalanma, fazladan saptama, kaçırma) |
+| 14 | `src/cleanup_check.py` | `cleanup_check.csv` (son işlemle kaybedilen gerçek çekirdekler) |
+| 15 | `src/error_counts.py` | `error_counts.csv` (birleşme, parçalanma, fazladan saptama, kaçırma) |
 
 Görsel tahmin kontrolü: `visual_guesses.csv` (tahminler sayısal sonuçlar görülmeden kaydedilmiştir; görüntüler depoda yoktur).
 
