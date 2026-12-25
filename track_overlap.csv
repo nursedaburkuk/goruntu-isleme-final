@@ -1,0 +1,7 @@
+sequence,block_a,block_b,tracks_a,tracks_b,shared_tracks,shared_pct_of_b
+01,dev,val,27,24,24,100.0
+01,dev,test,27,23,22,95.7
+01,val,test,24,23,22,95.7
+02,dev,val,41,29,26,89.7
+02,dev,test,41,32,21,65.6
+02,val,test,29,32,22,68.8

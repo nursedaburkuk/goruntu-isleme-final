@@ -1,0 +1,103 @@
+{
+  "method": "B",
+  "dev_nuclei": {
+    "1": 1331,
+    "0": 1009
+  },
+  "eval_nuclei": {
+    "test": {
+      "1": 390,
+      "0": 376
+    },
+    "val": {
+      "0": 376,
+      "1": 372
+    }
+  },
+  "nucleus_top": [
+    "glcm_dissimilarity",
+    "int_skew",
+    "int_kurt",
+    "int_min",
+    "minor_axis",
+    "circularity",
+    "solidity",
+    "eccentricity",
+    "perimeter",
+    "major_axis"
+  ],
+  "nucleus_deferred": [
+    "glcm_homogeneity",
+    "glcm_joint_entropy",
+    "int_std",
+    "glcm_contrast",
+    "int_mean",
+    "int_max",
+    "int_median",
+    "glcm_energy",
+    "int_entropy",
+    "glcm_correlation",
+    "glcm_max_prob",
+    "glcm_asm",
+    "area"
+  ],
+  "nucleus_readded": [],
+  "frame_top": [
+    "glcm_homogeneity__median",
+    "int_median__std",
+    "glcm_homogeneity__mean",
+    "glcm_max_prob__median",
+    "int_max__mean",
+    "int_max__median",
+    "int_skew__mean",
+    "glcm_correlation__mean",
+    "area__std",
+    "int_entropy__std"
+  ],
+  "frame_deferred": [
+    "glcm_joint_entropy__median",
+    "glcm_energy__median",
+    "glcm_dissimilarity__mean",
+    "int_median__mean",
+    "glcm_joint_entropy__mean",
+    "int_mean__mean",
+    "int_mean__std",
+    "glcm_dissimilarity__median",
+    "int_std__mean",
+    "int_entropy__median",
+    "glcm_contrast__mean",
+    "glcm_asm__median",
+    "int_std__median",
+    "glcm_energy__mean",
+    "int_mean__median",
+    "glcm_contrast__median",
+    "int_median__median",
+    "int_std__std",
+    "int_entropy__mean",
+    "glcm_contrast__std",
+    "glcm_dissimilarity__std",
+    "glcm_max_prob__mean",
+    "glcm_asm__mean",
+    "int_max__std",
+    "int_skew__median",
+    "glcm_correlation__median"
+  ],
+  "frame_readded": [],
+  "d12_val_ba": {
+    "D08": 1.0,
+    "D09": 1.0,
+    "D10": 1.0
+  },
+  "d12_choice": "D10",
+  "d11_feature": "glcm_dissimilarity",
+  "d11_threshold": 1.2174157287402192,
+  "d11_high": 0,
+  "d15_constant_dev_eval": [
+    0,
+    0
+  ],
+  "excluded_nucleus": [],
+  "excluded_frame": [
+    "int_min__median"
+  ]
+}

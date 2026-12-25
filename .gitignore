@@ -1,0 +1,31 @@
+# Ham veri, maskeler ve görüntü içeren çıktılar GitHub'a yüklenmez
+data/
+*.zip
+masks/
+labels/
+unet_final/binary/
+unet/
+visual_test/
+visual_test_key_HIDDEN.csv
+*_executed.ipynb
+# Ara dosyalar (birleştirilmiş teslim dosyaları depoda bulunur)
+cells_A_*.csv
+cells_B_*.csv
+frames_A.csv
+frames_B.csv
+selection_A.csv
+selection_B.csv
+stats_A.csv
+stats_B.csv
+predictions_A.csv
+predictions_B.csv
+predictions_preproc_*.csv
+metrics_val_*.csv
+segmentation_A.csv
+segmentation_B.csv
+glcm_experiment_objects.csv
+__pycache__/
+.DS_Store
+.ipynb_checkpoints/
+UNet_Starter_PILOT.ipynb
+*.tgz

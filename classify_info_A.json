@@ -1,0 +1,106 @@
+{
+  "method": "A",
+  "dev_nuclei": {
+    "1": 1292,
+    "0": 990
+  },
+  "eval_nuclei": {
+    "test": {
+      "0": 376,
+      "1": 362
+    },
+    "val": {
+      "0": 361,
+      "1": 355
+    }
+  },
+  "nucleus_top": [
+    "glcm_dissimilarity",
+    "int_skew",
+    "glcm_correlation",
+    "int_min",
+    "int_kurt",
+    "axis_ratio",
+    "minor_axis",
+    "circularity",
+    "major_axis",
+    "solidity"
+  ],
+  "nucleus_deferred": [
+    "glcm_homogeneity",
+    "glcm_joint_entropy",
+    "glcm_contrast",
+    "int_std",
+    "int_mean",
+    "int_max",
+    "int_median",
+    "glcm_energy",
+    "int_entropy",
+    "glcm_max_prob",
+    "glcm_asm",
+    "eccentricity"
+  ],
+  "nucleus_readded": [],
+  "frame_top": [
+    "glcm_homogeneity__mean",
+    "int_median__mean",
+    "int_mean__std",
+    "int_std__mean",
+    "int_max__median",
+    "int_skew__median",
+    "glcm_correlation__median",
+    "major_axis__std",
+    "glcm_asm__std",
+    "int_min__std"
+  ],
+  "frame_deferred": [
+    "glcm_homogeneity__median",
+    "glcm_dissimilarity__mean",
+    "int_mean__mean",
+    "glcm_joint_entropy__mean",
+    "glcm_max_prob__median",
+    "glcm_joint_entropy__median",
+    "int_median__std",
+    "glcm_dissimilarity__median",
+    "glcm_energy__median",
+    "glcm_contrast__mean",
+    "glcm_energy__mean",
+    "int_entropy__median",
+    "int_std__median",
+    "glcm_contrast__median",
+    "int_mean__median",
+    "int_median__median",
+    "glcm_asm__median",
+    "int_max__mean",
+    "int_entropy__mean",
+    "glcm_max_prob__mean",
+    "glcm_contrast__std",
+    "glcm_asm__mean",
+    "glcm_dissimilarity__std",
+    "int_std__std",
+    "int_max__std",
+    "glcm_correlation__mean",
+    "area__std",
+    "int_skew__mean",
+    "int_entropy__std",
+    "glcm_max_prob__std"
+  ],
+  "frame_readded": [],
+  "d12_val_ba": {
+    "D08": 0.9375,
+    "D09": 0.875,
+    "D10": 0.96875
+  },
+  "d12_choice": "D10",
+  "d11_feature": "glcm_dissimilarity",
+  "d11_threshold": 1.2480462327116268,
+  "d11_high": 0,
+  "d15_constant_dev_eval": [
+    0,
+    0
+  ],
+  "excluded_nucleus": [],
+  "excluded_frame": [
+    "int_min__median"
+  ]
+}

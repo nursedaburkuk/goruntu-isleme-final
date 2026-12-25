@@ -1,0 +1,156 @@
+{
+  "student": {
+    "name": "Nurseda Akgül",
+    "number": "244329048",
+    "son_bes": "29048",
+    "seed": 31074
+  },
+  "split": {
+    "test": [
+      0,
+      16
+    ],
+    "buffer_1": [
+      17,
+      21
+    ],
+    "val": [
+      22,
+      37
+    ],
+    "buffer_2": [
+      38,
+      42
+    ],
+    "dev": [
+      43,
+      91
+    ],
+    "labels": {
+      "01": 0,
+      "02": 1
+    }
+  },
+  "method_A": {
+    "source": "vize E45",
+    "intensity": "histogram_equalization",
+    "filter": "gaussian 9x9",
+    "segmentation": "otsu",
+    "morphology": "erosion 7x7 ellipse, 1 iterasyon"
+  },
+  "method_B": {
+    "source": "UNet_Starter.ipynb",
+    "pilot": false,
+    "seed": 31074,
+    "threshold": 0.5,
+    "device": "cpu",
+    "torch": "2.14.1+cpu",
+    "best_epoch": 6,
+    "val_dice_st": 0.9538324631965873,
+    "patch": 256,
+    "batch": 8,
+    "lr": 0.001,
+    "max_epochs": 30,
+    "patience": 5,
+    "lo": 0,
+    "hi": 255,
+    "note": "Colab GPU kotası dolu olduğundan CPU çalışma zamanı kullanıldı"
+  },
+  "postprocess": {
+    "order": [
+      "fill_holes",
+      "remove_small",
+      "label"
+    ],
+    "min_area_px": 300,
+    "connectivity": 8,
+    "separation": "none",
+    "applied_to": [
+      "A",
+      "B"
+    ],
+    "separation_choice": "Doğrulamada TRA sayım MAE ile karşılaştırıldı (separation_experiment.csv); ortak kural olarak ayırma yapılmadı"
+  },
+  "valid_nucleus_rule": "Kare kenarına (satır/sütun 0 veya 1023) değen nesneler sayımda tutulur, öznitelik analizine alınmaz. 300 px altı nesneler son işlemde silinir.",
+  "intensity_range": {
+    "lo": 0,
+    "hi": 255,
+    "source": "iki sekansın geliştirme karelerinin ortak min/maks",
+    "clip": true
+  },
+  "intensity": {
+    "dtype": "float64",
+    "std_ddof": 0,
+    "skew_bias": false,
+    "kurtosis_fisher": true,
+    "kurtosis_bias": false,
+    "entropy_bins": 256,
+    "entropy_log": 2
+  },
+  "shape": {
+    "connectivity": 8,
+    "perimeter": "skimage.measure.regionprops.perimeter",
+    "circularity": "4*pi*area/perimeter^2",
+    "axis_ratio": "axis_major_length/axis_minor_length",
+    "zero_denominator": "NA"
+  },
+  "glcm": {
+    "levels": 32,
+    "distance": 1,
+    "angles_deg": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "symmetric": true,
+    "normed": true,
+    "quantization": "q = min(L-1, floor(L*x)), x = (clip(v,lo,hi)-lo)/(hi-lo)",
+    "pairs": "iki ucu da çekirdek içinde",
+    "direction_average": "geçerli yönler eşit ağırlık",
+    "undefined_correlation": "NA",
+    "experiment": "glcm_experiment.csv: L 16/32 x d 1/2; ana deneylerde L=32, d=1"
+  },
+  "d15": {
+    "normalization": "x' = (x-m)/(M-m), m/M çekirdek içi min/maks",
+    "levels": 32,
+    "distance": 1,
+    "constant_nucleus": "8 doku değeri NA, geliştirme medyanı ile doldurulur"
+  },
+  "d07_preprocessing": {
+    "versions": [
+      "raw",
+      "minmax",
+      "clahe"
+    ],
+    "clahe": {
+      "clipLimit": 2.0,
+      "tileGridSize": [
+        8,
+        8
+      ]
+    },
+    "range_minmax_clahe": [
+      0,
+      1
+    ]
+  },
+  "selection": {
+    "fisher_eps": 1e-12,
+    "fisher_ddof": 1,
+    "spearman_defer": 0.9,
+    "sizes": [
+      10,
+      5,
+      3,
+      1
+    ],
+    "impute": "geliştirme medyanı",
+    "scale": "geliştirme ortalama ve std (ddof=0) ile z puanı"
+  },
+  "classifier": {
+    "rule": "standardize ortalama vektörüne en yakın merkez (Öklid)",
+    "tie": 0,
+    "positive_class": 1
+  }
+}
